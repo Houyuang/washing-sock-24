@@ -15,6 +15,10 @@ if (words[words.length - 1] !== "off") {
   console.error("punch check failed: hammer is not the final word");
   process.exit(1);
 }
+if (entry.includes("  ") || !entry.includes("sock")) {
+  console.error("form check failed: double space or sock anchor missing");
+  process.exit(1);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output/entry.txt";
 const outPath = outDir.endsWith("entry.txt") ? outDir : join(outDir, "entry.txt");
